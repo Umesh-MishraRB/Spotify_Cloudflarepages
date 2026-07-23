@@ -1,0 +1,54 @@
+.flex{
+    display: flex;
+}
+.justify-content{
+    justify-content: center;
+}
+.align-items{
+    align-items: center;
+}
+.border{
+    border: 3px solid red;
+    
+}
+.bg-black{
+    background-color: black;
+    color: white;
+}
+.invert{
+    filter: invert(1);
+}
+.bg-gray{
+    background-color: rgb(18, 18, 18);
+}
+.rounded{
+    border-radius: 7px;
+}
+.m-1{
+    margin:5px;
+    
+}
+.img-width{
+    width:20px;
+}
+a{
+    color: #B3B3B3;
+    font-size: 12px;
+    text-decoration: none;
+    
+
+}
+a:hover{
+    text-decoration: underline;
+    color: rgba(255, 255, 255, 0.951);
+}
+
+.h-format{
+    color: white;
+
+}
+.justify-content-sb{
+    justify-content: space-between;
+}
+
+
