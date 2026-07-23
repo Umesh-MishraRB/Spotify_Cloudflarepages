@@ -8,7 +8,7 @@ let playing_crd= null
 let card_index = -1
 let card_arr=[]
 
-console.log(folder)
+// console.log(folder)
 let manifest = null // populated once by getAlbums() from songs/manifest.json
 
 async function togetSongs(folder) {
@@ -307,23 +307,14 @@ async function main() {
     
         document.addEventListener('keydown',(key)=>{
             if(key.key== "ArrowUp"){
-                // BUG: scrollIntoView() only exists on DOM elements — calling it bare like
-                // this throws "ReferenceError: scrollIntoView is not defined" the instant
-                // ArrowUp is pressed. FIX: scroll the page itself instead.
+               
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
         })
 
         let left_card_arrow=document.querySelector(".header").querySelector(".arrows ul").firstElementChild
     left_card_arrow.addEventListener("click",async (e)=>{
-        //  card_arr[card_index].classList.remove("clicked-card")
-        
-         // BUG: this checked the CURRENT card_index against bounds, then decremented
-         // AFTER the check passed. So clicking left while sitting on card 0 passed the
-         // check (0 is not < 0), then card_index-- made it -1, then card_arr[-1] is
-         // undefined — .classList.add() on undefined threw and killed the click handler.
-         // FIX: check the value that's about to be used (card_index <= 0) BEFORE moving,
-         // so it never steps below the first card.
+       
          if (card_index <= 0) return
         
         card_index--
@@ -370,10 +361,10 @@ async function main() {
             element.classList.remove("clicked-card")
             
          }
-         console.log(card_index)
+        //  console.log(card_index)
          
         card_arr[card_index].classList.add("clicked-card")
-        console.log( folders[card_index])
+        // console.log( folders[card_index])
         folder=folders[card_index]
         if(folder!=undefined){
             songs=[]
@@ -389,7 +380,7 @@ async function main() {
        
         
         
-        console.log(songs)
+        // console.log(songs)
         
          
     })
