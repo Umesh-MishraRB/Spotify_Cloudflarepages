@@ -230,12 +230,12 @@ async function main() {
     seekbar_handel.style.left = `${offsetPx}px`;
 
     seekbar.style.background = `linear-gradient(
-        to right,
-        #E146AB 0%,
-        #E146AB ${progress}%,
-        #4d4d4d ${progress}%,
-        #4d4d4d 100%
-    )`;
+    to right,
+    #ffffff 0%,
+    #ffffff ${progress}%,
+    #4d4d4d ${progress}%,
+    #4d4d4d 100%
+)`;
 })
 
 
