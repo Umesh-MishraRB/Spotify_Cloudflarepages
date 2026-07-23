@@ -213,14 +213,21 @@ async function main() {
     //         #4d4d4d 100%
     //     )`;
     // })
-    audio.addEventListener("timeupdate", () => {
+   audio.addEventListener("timeupdate", () => {
     document.querySelector('.playbar .songtime').innerHTML =
         `${formatTime(audio.currentTime)} / ${audio.duration ? formatTime(audio.duration) : '0:00'}`
 
     if (isNaN(audio.duration)) return;
 
     let progress = getProgress();
-    seekbar_handel.style.left = `${progress}%`;
+
+    // Position the handle by pixels, not %, so its own width is accounted
+    // for and it can't overflow past either end of the track.
+    let seekbarWidth = seekbar.offsetWidth;
+    let handleWidth = seekbar_handel.offsetWidth;
+    let offsetPx = (progress / 100) * seekbarWidth - handleWidth / 2;
+    offsetPx = Math.max(0, Math.min(offsetPx, seekbarWidth - handleWidth));
+    seekbar_handel.style.left = `${offsetPx}px`;
 
     seekbar.style.background = `linear-gradient(
         to right,
