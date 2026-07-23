@@ -1,4 +1,5 @@
 console.log("Hello world, Welcome to my first website 👋")
+alert("Click on the cards to fetch the songs")
 let songs = []
 let audio = new Audio();
 let current_index = 0;
@@ -404,6 +405,7 @@ async function main() {
        
         
         }
+       
        
         
         
