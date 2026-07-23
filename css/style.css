@@ -488,7 +488,7 @@ section> :first-child> :nth-child(2) {
     
     .cardContainer {
         justify-content: center;
-        max-height: 64vh;
+        max-height: 60vh;
     }
     
     .play-btn {

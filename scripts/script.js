@@ -196,23 +196,43 @@ async function main() {
     let seekbar = document.querySelector(".seekbar");
     let seekbar_handel = seekbar.firstElementChild;
 
+    // audio.addEventListener("timeupdate", () => {
+    //     document.querySelector('.playbar .songtime').innerHTML =
+    //         `${formatTime(audio.currentTime)} / ${audio.duration ? formatTime(audio.duration) : '0:00'}`
+
+    //     if (isNaN(audio.duration)) return;
+
+    //     let progress = getProgress();
+    //     seekbar_handel.style.left = `${progress}%`;
+
+    //     seekbar.style.background = `linear-gradient(
+    //         to right,
+    //         #E146AB 0%,
+    //         #E146AB ${progress}%,
+    //         #4d4d4d ${progress}%,
+    //         #4d4d4d 100%
+    //     )`;
+    // })
     audio.addEventListener("timeupdate", () => {
-        document.querySelector('.playbar .songtime').innerHTML =
-            `${formatTime(audio.currentTime)} / ${audio.duration ? formatTime(audio.duration) : '0:00'}`
+    document.querySelector('.playbar .songtime').innerHTML =
+        `${formatTime(audio.currentTime)} / ${audio.duration ? formatTime(audio.duration) : '0:00'}`
 
-        if (isNaN(audio.duration)) return;
+    if (isNaN(audio.duration)) return;
 
-        let progress = getProgress();
-        seekbar_handel.style.left = `${progress}%`;
+    let progress = getProgress();
+    seekbar_handel.style.left = `${progress}%`;
 
-        seekbar.style.background = `linear-gradient(
-            to right,
-            #E146AB 0%,
-            #E146AB ${progress}%,
-            #4d4d4d ${progress}%,
-            #4d4d4d 100%
-        )`;
-    })
+    seekbar.style.background = `linear-gradient(
+        to right,
+        #E146AB 0%,
+        #E146AB ${progress}%,
+        #4d4d4d ${progress}%,
+        #4d4d4d 100%
+    )`;
+})
+
+
+
     
     document.querySelector(".playbar-btn #play").addEventListener("click", () => {
         if(songs.length === 0) return;
